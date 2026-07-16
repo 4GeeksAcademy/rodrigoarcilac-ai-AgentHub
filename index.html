@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentHub Admin</title>
+  <script>
+    tailwind = {
+      config: {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: "#eef2ff",
+                100: "#e0e7ff",
+                500: "#6366f1",
+                600: "#4f46e5",
+                700: "#4338ca",
+                900: "#312e81"
+              }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-full bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-50">
+  <div class="flex h-full overflow-hidden">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full border-r border-slate-200 bg-slate-900 text-slate-100 transition-transform duration-300 md:translate-x-0 dark:border-slate-700 dark:bg-slate-800">
+      <div class="flex h-16 items-center justify-between border-b border-slate-700 px-4">
+        <div>
+          <p class="text-lg font-semibold tracking-wide">AgentHub</p>
+          <p class="text-xs text-slate-300">Admin Console</p>
+        </div>
+        <button id="closeSidebarBtn" class="rounded p-2 text-slate-300 hover:bg-slate-700 md:hidden" aria-label="Cerrar menu">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+      <nav class="px-3 py-4" aria-label="Navegacion principal">
+        <ul class="space-y-2">
+          <li><button data-nav="dashboard" class="nav-link flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition hover:bg-slate-700">Dashboard</button></li>
+          <li><button data-nav="users" class="nav-link flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition hover:bg-slate-700">Usuarios</button></li>
+          <li><button data-nav="agents" class="nav-link flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition hover:bg-slate-700">Agentes</button></li>
+          <li><button data-nav="skills" class="nav-link flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition hover:bg-slate-700">Skills</button></li>
+          <li><button data-nav="contracts" class="nav-link flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition hover:bg-slate-700">Contrataciones</button></li>
+          <li><button data-nav="logs" class="nav-link flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition hover:bg-slate-700">Log de errores</button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col md:ml-64">
+      <header class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 transition-colors duration-300 dark:border-slate-700 dark:bg-slate-800 md:px-6">
+        <div class="flex items-center gap-3">
+          <button id="openSidebarBtn" class="rounded p-2 text-slate-600 hover:bg-slate-100 md:hidden dark:text-slate-200 dark:hover:bg-slate-700" aria-label="Abrir menu">
+            <span aria-hidden="true">|||</span>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="text-lg font-semibold">Dashboard</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Control operativo de la plataforma</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button id="themeToggle" class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700" aria-label="Cambiar tema">
+            <span id="themeIcon" aria-hidden="true">moon</span>
+            <span id="themeLabel">Oscuro</span>
+          </button>
+
+          <button class="rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100" aria-label="Menu de administrador">
+            Admin OPS
+          </button>
+        </div>
+      </header>
+
+      <main class="min-h-0 flex-1 overflow-y-auto p-4 md:p-6" aria-live="polite">
+        <section id="section-dashboard" data-section class="space-y-6">
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <article class="group rounded-xl border border-emerald-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-emerald-900/40 dark:bg-slate-800">
+              <p class="text-sm text-slate-500 dark:text-slate-400">Ingresos Totales</p>
+              <p class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-50">$24,500</p>
+              <p class="mt-1 text-xs font-medium text-emerald-600">+12% este mes</p>
+            </article>
+            <article class="group rounded-xl border border-amber-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-amber-900/40 dark:bg-slate-800">
+              <p class="text-sm text-slate-500 dark:text-slate-400">Perdida por descuentos</p>
+              <p class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-50">$1,200</p>
+              <p class="mt-1 text-xs font-medium text-amber-600">Cupones y promociones</p>
+            </article>
+            <article class="group rounded-xl border border-brand-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-brand-900/40 dark:bg-slate-800">
+              <p class="text-sm text-slate-500 dark:text-slate-400">Agentes activos</p>
+              <p class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-50">142</p>
+              <p class="mt-1 text-xs font-medium text-brand-600">En ejecucion</p>
+            </article>
+            <article class="group rounded-xl border border-rose-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-rose-900/40 dark:bg-slate-800">
+              <p class="text-sm text-slate-500 dark:text-slate-400">Agentes fallando</p>
+              <p class="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-50">3</p>
+              <p class="mt-1 text-xs font-medium text-rose-600">Requiere atencion</p>
+            </article>
+          </div>
+
+          <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <div class="mb-4 flex items-center justify-between">
+              <h2 class="text-base font-semibold">Actividad semanal</h2>
+              <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">Uso agregado</span>
+            </div>
+            <div class="flex h-64 items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-sm text-slate-500 dark:border-slate-600 dark:bg-slate-900/50 dark:text-slate-300">
+              Placeholder de grafico semanal de actividad de agentes
+            </div>
+          </article>
+        </section>
+
+        <section id="section-users" data-section class="hidden space-y-4">
+          <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <div class="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+              <h2 class="text-base font-semibold">Gestion de usuarios</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-sm">
+                <thead class="bg-slate-50 text-slate-600 dark:bg-slate-900/40 dark:text-slate-300">
+                  <tr>
+                    <th class="px-4 py-3 text-left font-medium">Nombre</th>
+                    <th class="px-4 py-3 text-left font-medium">Email</th>
+                    <th class="px-4 py-3 text-left font-medium">Plan</th>
+                    <th class="px-4 py-3 text-left font-medium">Estado</th>
+                    <th class="px-4 py-3 text-right font-medium">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="section-agents" data-section class="hidden space-y-4">
+          <div id="agentsList" class="grid gap-4"></div>
+        </section>
+
+        <section id="section-skills" data-section class="hidden space-y-4">
+          <article class="rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-900 dark:border-brand-900/60 dark:bg-brand-900/30 dark:text-brand-100">
+            Las skills amplian las capacidades de cada agente. Una combinacion adecuada impacta en limites operativos y tarificacion final de cada contrato.
+          </article>
+          <div id="skillsGrid" class="grid gap-4 sm:grid-cols-2"></div>
+        </section>
+
+        <section id="section-contracts" data-section class="hidden space-y-4">
+          <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <div class="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+              <h2 class="text-base font-semibold">Contrataciones de agentes</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-sm">
+                <thead class="bg-slate-50 text-slate-600 dark:bg-slate-900/40 dark:text-slate-300">
+                  <tr>
+                    <th class="px-4 py-3 text-left font-medium">Cliente</th>
+                    <th class="px-4 py-3 text-left font-medium">Agente</th>
+                    <th class="px-4 py-3 text-left font-medium">Skills</th>
+                    <th class="px-4 py-3 text-left font-medium">Fechas</th>
+                    <th class="px-4 py-3 text-right font-medium">Monto</th>
+                    <th class="px-4 py-3 text-right font-medium">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="contractsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="section-logs" data-section class="hidden space-y-4">
+          <article class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+            <div class="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+              <h2 class="text-base font-semibold">Log tecnico de errores</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-sm">
+                <thead class="bg-slate-50 text-slate-600 dark:bg-slate-900/40 dark:text-slate-300">
+                  <tr>
+                    <th class="px-4 py-3 text-left font-medium">Timestamp</th>
+                    <th class="px-4 py-3 text-left font-medium">Agente</th>
+                    <th class="px-4 py-3 text-left font-medium">Tipo</th>
+                    <th class="px-4 py-3 text-left font-medium">Descripcion</th>
+                    <th class="px-4 py-3 text-right font-medium">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="dropdownLayer" class="pointer-events-none fixed inset-0 z-40"></div>
+
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="w-full max-w-2xl scale-95 rounded-2xl border border-slate-200 bg-white p-6 opacity-0 shadow-2xl transition-all duration-200 dark:border-slate-700 dark:bg-slate-800" data-modal-panel>
+      <div class="mb-4 flex items-start justify-between">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-semibold"></h3>
+          <p id="modalSubtitle" class="text-sm text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button id="modalCloseBtn" class="rounded p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700" aria-label="Cerrar modal">x</button>
+      </div>
+      <div id="modalContent" class="space-y-4"></div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="modalSecondaryBtn" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 active:scale-95 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-700">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const users = [
+      { id: "u1", name: "Acme Logistics", email: "ops@acmelogistics.com", plan: "Enterprise", status: "Activo", joined: "2026-01-08", billing: "$6,800/mes", usage: "3880 tareas" },
+      { id: "u2", name: "Nova Retail", email: "admin@novaretail.io", plan: "Pro", status: "Activo", joined: "2026-02-12", billing: "$2,100/mes", usage: "1460 tareas" },
+      { id: "u3", name: "Helix Bio", email: "it@helixbio.ai", plan: "Starter", status: "En revision", joined: "2026-03-01", billing: "$640/mes", usage: "430 tareas" },
+      { id: "u4", name: "BluePeak Energy", email: "platform@bluepeak.energy", plan: "Enterprise", status: "Activo", joined: "2025-12-14", billing: "$8,400/mes", usage: "5120 tareas" },
+      { id: "u5", name: "UrbanNest", email: "cto@urbannest.app", plan: "Pro", status: "Suspendido", joined: "2026-02-24", billing: "$0/mes", usage: "0 tareas" }
+    ];
+
+    const agents = [
+      { id: "a1", name: "Compliance Sentinel", owner: "Acme Logistics", status: "Activo", prompt: "Monitorea cumplimiento operativo y genera alertas con prioridad.", skills: ["Lector de PDF", "Navegacion Web", "Calendar Sync"] },
+      { id: "a2", name: "Demand Forecaster", owner: "Nova Retail", status: "Activo", prompt: "Proyecta demanda semanal y reporta outliers de inventario.", skills: ["Web Scraping", "Email Outbound"] },
+      { id: "a3", name: "Claims Resolver", owner: "BluePeak Energy", status: "Fallando", prompt: "Clasifica tickets y propone resoluciones segun politica vigente.", skills: ["Lector de PDF", "Integracion CRM"] },
+      { id: "a4", name: "Onboarding Pilot", owner: "Helix Bio", status: "Inactivo", prompt: "Asiste onboarding de nuevos empleados con checklist dinamico.", skills: ["Calendar Sync", "Email Outbound"] }
+    ];
+
+    const skills = [
+      { id: "s1", name: "Navegacion Web", desc: "Consulta fuentes externas en tiempo real.", enabledBy: 3, api: "Browser Worker API" },
+      { id: "s2", name: "Lector de Documentos", desc: "Procesa contratos PDF y reportes largos.", enabledBy: 2, api: "Document Parsing API" },
+      { id: "s3", name: "Integracion de Calendario", desc: "Agenda eventos y recordatorios automatizados.", enabledBy: 2, api: "Calendar Connector API" },
+      { id: "s4", name: "Envio de Emails", desc: "Genera y envia correos transaccionales.", enabledBy: 2, api: "SMTP Relay API" }
+    ];
+
+    const contracts = [
+      { id: "c1", client: "Acme Logistics", agent: "Compliance Sentinel", skills: ["Navegacion Web", "Lector de Documentos"], range: "2026-06-01 a 2026-12-01", amount: 7800, breakdown: { base: 6200, extras: [{ name: "Navegacion Web", price: 900 }, { name: "Lector de Documentos", price: 700 }] } },
+      { id: "c2", client: "Nova Retail", agent: "Demand Forecaster", skills: ["Navegacion Web", "Envio de Emails"], range: "2026-05-10 a 2026-11-10", amount: 4100, breakdown: { base: 3100, extras: [{ name: "Navegacion Web", price: 600 }, { name: "Envio de Emails", price: 400 }] } },
+      { id: "c3", client: "BluePeak Energy", agent: "Claims Resolver", skills: ["Lector de Documentos"], range: "2026-04-15 a 2026-10-15", amount: 5300, breakdown: { base: 4700, extras: [{ name: "Lector de Documentos", price: 600 }] } },
+      { id: "c4", client: "Helix Bio", agent: "Onboarding Pilot", skills: ["Integracion de Calendario", "Envio de Emails"], range: "2026-07-01 a 2026-12-31", amount: 3600, breakdown: { base: 2700, extras: [{ name: "Integracion de Calendario", price: 500 }, { name: "Envio de Emails", price: 400 }] } }
+    ];
+
+    const logs = [
+      { id: "l1", ts: "2026-07-16 08:42:12", agent: "Claims Resolver", type: "Critico", msg: "Timeout en integracion CRM", stack: "Error: ETIMEDOUT at CRMClient.request (/srv/app/crm.js:88:13)", resolved: false },
+      { id: "l2", ts: "2026-07-16 09:11:47", agent: "Demand Forecaster", type: "Advertencia", msg: "Respuesta incompleta de proveedor externo", stack: "Warn: Partial payload in forecast step#2", resolved: false },
+      { id: "l3", ts: "2026-07-16 10:06:03", agent: "Compliance Sentinel", type: "Info", msg: "Reintento automatico ejecutado", stack: "Info: Retry policy activated with jitter=300ms", resolved: false },
+      { id: "l4", ts: "2026-07-16 10:20:56", agent: "Onboarding Pilot", type: "Critico", msg: "Fallo de autenticacion SMTP", stack: "Error: AUTH_FAILED in smtp.send()", resolved: false }
+    ];
+
+    const statusBadge = {
+      Activo: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
+      Inactivo: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200",
+      Fallando: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300",
+      "En revision": "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+      Suspendido: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300",
+      Critico: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300",
+      Advertencia: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+      Info: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300"
+    };
+
+    const ui = {
+      section: "dashboard",
+      openDropdown: null
+    };
+
+    const sectionTitles = {
+      dashboard: "Dashboard",
+      users: "Gestion de usuarios",
+      agents: "Gestion de agentes",
+      skills: "Catalogo de skills",
+      contracts: "Contrataciones",
+      logs: "Log de errores"
+    };
+
+    const pageTitle = document.getElementById("pageTitle");
+    const navLinks = [...document.querySelectorAll(".nav-link")];
+    const sections = [...document.querySelectorAll("[data-section]")];
+    const dropdownLayer = document.getElementById("dropdownLayer");
+    const sidebar = document.getElementById("sidebar");
+    const openSidebarBtn = document.getElementById("openSidebarBtn");
+    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+
+    const modal = document.getElementById("appModal");
+    const modalPanel = modal.querySelector("[data-modal-panel]");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalContent = document.getElementById("modalContent");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalSecondaryBtn = document.getElementById("modalSecondaryBtn");
+
+    function money(value) {
+      return "$" + value.toLocaleString("en-US") + " USD";
+    }
+
+    function renderUsers() {
+      const body = document.getElementById("usersTableBody");
+      body.innerHTML = users.map((user) => `
+        <tr class="border-t border-slate-200 transition hover:bg-slate-50/70 dark:border-slate-700 dark:hover:bg-slate-700/20">
+          <td class="px-4 py-3 font-medium">${user.name}</td>
+          <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${user.email}</td>
+          <td class="px-4 py-3">${user.plan}</td>
+          <td class="px-4 py-3"><span class="rounded-full px-2.5 py-1 text-xs font-semibold ${statusBadge[user.status]}">${user.status}</span></td>
+          <td class="relative px-4 py-3 text-right">
+            <button class="action-trigger rounded p-2 hover:bg-slate-100 dark:hover:bg-slate-700" data-type="user" data-id="${user.id}" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de usuario">...</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAgents() {
+      const host = document.getElementById("agentsList");
+      host.innerHTML = agents.map((agent) => `
+        <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-semibold">${agent.name}</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Propietario: ${agent.owner}</p>
+            </div>
+            <div class="relative flex items-center gap-2">
+              <span class="rounded-full px-2.5 py-1 text-xs font-semibold ${statusBadge[agent.status]}">${agent.status}</span>
+              <button class="action-trigger rounded p-2 hover:bg-slate-100 dark:hover:bg-slate-700" data-type="agent" data-id="${agent.id}" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de agente">...</button>
+            </div>
+          </div>
+          <div class="mt-3">
+            <button class="accordion-trigger inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold transition hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-700" data-accordion="skills-${agent.id}" aria-expanded="false">
+              Ver habilidades
+              <span class="accordion-icon transition-transform duration-300">v</span>
+            </button>
+            <div id="skills-${agent.id}" class="mt-2 max-h-0 overflow-hidden opacity-0 transition-all duration-300">
+              <ul class="space-y-1 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-900/40">
+                ${agent.skills.map((skill) => `<li class="text-slate-700 dark:text-slate-200">- ${skill}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderSkills() {
+      const host = document.getElementById("skillsGrid");
+      host.innerHTML = skills.map((skill) => `
+        <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-800">
+          <div class="mb-2 flex items-start justify-between gap-2">
+            <h3 class="text-base font-semibold">${skill.name}</h3>
+            <span class="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">${skill.enabledBy} agentes</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">${skill.desc}</p>
+          <div class="relative mt-3 text-right">
+            <button class="action-trigger rounded p-2 hover:bg-slate-100 dark:hover:bg-slate-700" data-type="skill" data-id="${skill.id}" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de skill">...</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderContracts() {
+      const body = document.getElementById("contractsTableBody");
+      body.innerHTML = contracts.map((contract) => `
+        <tr class="border-t border-slate-200 transition hover:bg-slate-50/70 dark:border-slate-700 dark:hover:bg-slate-700/20">
+          <td class="px-4 py-3 font-medium">${contract.client}</td>
+          <td class="px-4 py-3">${contract.agent}</td>
+          <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${contract.skills.join(", ")}</td>
+          <td class="px-4 py-3">${contract.range}</td>
+          <td class="px-4 py-3 text-right font-semibold">${money(contract.amount)}</td>
+          <td class="relative px-4 py-3 text-right">
+            <button class="action-trigger rounded p-2 hover:bg-slate-100 dark:hover:bg-slate-700" data-type="contract" data-id="${contract.id}" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de contrato">...</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLogs() {
+      const body = document.getElementById("logsTableBody");
+      body.innerHTML = logs.map((log) => `
+        <tr data-log-id="${log.id}" class="border-t border-slate-200 transition hover:bg-slate-50/70 dark:border-slate-700 dark:hover:bg-slate-700/20 ${log.resolved ? "opacity-50 line-through" : ""}">
+          <td class="px-4 py-3">${log.ts}</td>
+          <td class="px-4 py-3 font-medium">${log.agent}</td>
+          <td class="px-4 py-3"><span class="rounded-full px-2.5 py-1 text-xs font-semibold ${statusBadge[log.type]}">${log.type}</span></td>
+          <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${log.msg}</td>
+          <td class="relative px-4 py-3 text-right">
+            <button class="action-trigger rounded p-2 hover:bg-slate-100 dark:hover:bg-slate-700" data-type="log" data-id="${log.id}" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de log">...</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function closeDropdown() {
+      if (!ui.openDropdown) return;
+      const menu = document.getElementById(ui.openDropdown);
+      if (menu) menu.remove();
+      ui.openDropdown = null;
+      dropdownLayer.classList.add("pointer-events-none");
+    }
+
+    function openDropdown(trigger) {
+      closeDropdown();
+      const type = trigger.dataset.type;
+      const id = trigger.dataset.id;
+      const menuId = "dropdown-" + type + "-" + id;
+      const menu = document.createElement("div");
+      menu.id = menuId;
+      menu.className = "absolute right-0 top-10 z-50 w-44 rounded-xl border border-slate-200 bg-white p-1 shadow-xl dark:border-slate-700 dark:bg-slate-800";
+
+      const actions = {
+        user: [
+          { label: "Ver detalle", action: () => openUserDetail(id) },
+          { label: "Eliminar", action: () => alertAction("Usuario eliminado (simulado)") }
+        ],
+        agent: [
+          { label: "Configurar", action: () => openAgentConfig(id) },
+          { label: "Eliminar", action: () => alertAction("Agente eliminado (simulado)") }
+        ],
+        skill: [
+          { label: "Ver detalle", action: () => openSkillDetail(id) },
+          { label: "Eliminar", action: () => alertAction("Skill eliminada (simulada)") }
+        ],
+        contract: [
+          { label: "Ver detalle", action: () => openContractDetail(id) }
+        ],
+        log: [
+          { label: "Ver detalle", action: () => openLogDetail(id) },
+          { label: "Marcar resuelto", action: () => resolveLog(id) }
+        ]
+      };
+
+      menu.innerHTML = actions[type].map((item, index) => `
+        <button data-menu-action="${index}" class="w-full rounded-lg px-3 py-2 text-left text-sm transition hover:bg-slate-100 dark:hover:bg-slate-700">${item.label}</button>
+      `).join("");
+
+      menu.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-menu-action]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.menuAction);
+        actions[type][idx].action();
+        closeDropdown();
+      });
+
+      const host = trigger.parentElement;
+      if (!host) return;
+      host.appendChild(menu);
+      ui.openDropdown = menuId;
+      dropdownLayer.classList.remove("pointer-events-none");
+    }
+
+    function alertAction(message) {
+      modalTitle.textContent = "Accion simulada";
+      modalSubtitle.textContent = "Entorno de prototipo";
+      modalContent.innerHTML = `<p class="rounded-lg bg-slate-100 p-4 text-sm dark:bg-slate-700">${message}</p>`;
+      openModal();
+    }
+
+    function openUserDetail(id) {
+      const user = users.find((entry) => entry.id === id);
+      if (!user) return;
+      modalTitle.textContent = "Detalle de usuario";
+      modalSubtitle.textContent = user.name;
+      modalContent.innerHTML = `
+        <dl class="grid gap-3 text-sm sm:grid-cols-2">
+          <div><dt class="text-slate-500 dark:text-slate-400">Email</dt><dd class="font-medium">${user.email}</dd></div>
+          <div><dt class="text-slate-500 dark:text-slate-400">Plan</dt><dd class="font-medium">${user.plan}</dd></div>
+          <div><dt class="text-slate-500 dark:text-slate-400">Estado</dt><dd class="font-medium">${user.status}</dd></div>
+          <div><dt class="text-slate-500 dark:text-slate-400">Fecha de registro</dt><dd class="font-medium">${user.joined}</dd></div>
+          <div><dt class="text-slate-500 dark:text-slate-400">Facturacion</dt><dd class="font-medium">${user.billing}</dd></div>
+          <div><dt class="text-slate-500 dark:text-slate-400">Uso mensual</dt><dd class="font-medium">${user.usage}</dd></div>
+        </dl>
+      `;
+      openModal();
+    }
+
+    function openAgentConfig(id) {
+      const agent = agents.find((entry) => entry.id === id);
+      if (!agent) return;
+      modalTitle.textContent = "Configurar agente";
+      modalSubtitle.textContent = agent.name;
+      modalContent.innerHTML = `
+        <label for="promptEditor" class="mb-2 block text-sm font-medium">System Prompt</label>
+        <textarea id="promptEditor" rows="8" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 transition focus:border-brand-500 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">${agent.prompt}</textarea>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Simulacion de edicion en caliente del prompt base del agente.</p>
+      `;
+      openModal();
+    }
+
+    function openSkillDetail(id) {
+      const skill = skills.find((entry) => entry.id === id);
+      if (!skill) return;
+      modalTitle.textContent = "Detalle tecnico de skill";
+      modalSubtitle.textContent = skill.name;
+      modalContent.innerHTML = `
+        <p class="text-sm text-slate-600 dark:text-slate-300">${skill.desc}</p>
+        <div class="rounded-xl bg-slate-100 p-4 text-sm dark:bg-slate-700">
+          <p><strong>API requerida:</strong> ${skill.api}</p>
+          <p><strong>Agentes con esta skill:</strong> ${skill.enabledBy}</p>
+        </div>
+      `;
+      openModal();
+    }
+
+    function openContractDetail(id) {
+      const contract = contracts.find((entry) => entry.id === id);
+      if (!contract) return;
+      modalTitle.textContent = "Desglose de contrato";
+      modalSubtitle.textContent = contract.client + " - " + contract.agent;
+      modalContent.innerHTML = `
+        <div class="rounded-xl bg-slate-100 p-4 text-sm dark:bg-slate-700">
+          <p class="mb-2 font-semibold">Base del agente: ${money(contract.breakdown.base)}</p>
+          <ul class="space-y-1">
+            ${contract.breakdown.extras.map((extra) => `<li>${extra.name}: ${money(extra.price)}</li>`).join("")}
+          </ul>
+          <p class="mt-3 border-t border-slate-300 pt-2 font-semibold dark:border-slate-600">Total: ${money(contract.amount)}</p>
+        </div>
+      `;
+      openModal();
+    }
+
+    function openLogDetail(id) {
+      const log = logs.find((entry) => entry.id === id);
+      if (!log) return;
+      modalTitle.textContent = "Detalle de error";
+      modalSubtitle.textContent = log.agent + " - " + log.type;
+      modalContent.innerHTML = `
+        <p class="text-sm text-slate-600 dark:text-slate-300">${log.msg}</p>
+        <pre class="overflow-x-auto rounded-xl bg-slate-100 p-4 text-xs text-slate-700 dark:bg-slate-900 dark:text-slate-100">${log.stack}</pre>
+      `;
+      openModal();
+    }
+
+    function resolveLog(id) {
+      const target = logs.find((entry) => entry.id === id);
+      if (!target) return;
+      target.resolved = true;
+      renderLogs();
+    }
+
+    function openModal() {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      modal.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => {
+        modalPanel.classList.remove("opacity-0", "scale-95");
+        modalPanel.classList.add("opacity-100", "scale-100");
+      });
+    }
+
+    function closeModal() {
+      modalPanel.classList.remove("opacity-100", "scale-100");
+      modalPanel.classList.add("opacity-0", "scale-95");
+      modal.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 200);
+    }
+
+    function setSection(section) {
+      ui.section = section;
+      pageTitle.textContent = sectionTitles[section];
+      sections.forEach((entry) => {
+        const show = entry.id === "section-" + section;
+        entry.classList.toggle("hidden", !show);
+      });
+      navLinks.forEach((btn) => {
+        const active = btn.dataset.nav === section;
+        btn.classList.toggle("bg-brand-600", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("hover:bg-slate-700", !active);
+      });
+      sidebar.classList.add("-translate-x-full");
+      if (window.innerWidth >= 768) sidebar.classList.remove("-translate-x-full");
+      closeDropdown();
+    }
+
+    function setTheme(theme) {
+      const root = document.documentElement;
+      const icon = document.getElementById("themeIcon");
+      const label = document.getElementById("themeLabel");
+      if (theme === "dark") {
+        root.classList.add("dark");
+        icon.textContent = "sun";
+        label.textContent = "Claro";
+      } else {
+        root.classList.remove("dark");
+        icon.textContent = "moon";
+        label.textContent = "Oscuro";
+      }
+      localStorage.setItem("agenthub-theme", theme);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("agenthub-theme");
+      if (saved === "dark" || saved === "light") {
+        setTheme(saved);
+      } else {
+        setTheme("light");
+      }
+    }
+
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest(".action-trigger");
+      const insideMenu = event.target.closest("[id^='dropdown-']");
+      if (trigger) {
+        openDropdown(trigger);
+        return;
+      }
+      if (!insideMenu) closeDropdown();
+    });
+
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest(".accordion-trigger");
+      if (!trigger) return;
+      const target = document.getElementById(trigger.dataset.accordion);
+      if (!target) return;
+      const expanded = trigger.getAttribute("aria-expanded") === "true";
+      trigger.setAttribute("aria-expanded", String(!expanded));
+      const icon = trigger.querySelector(".accordion-icon");
+      if (icon) icon.classList.toggle("rotate-180", !expanded);
+      target.classList.toggle("max-h-0", expanded);
+      target.classList.toggle("opacity-0", expanded);
+      target.classList.toggle("max-h-80", !expanded);
+      target.classList.toggle("opacity-100", !expanded);
+    });
+
+    navLinks.forEach((btn) => {
+      btn.addEventListener("click", () => setSection(btn.dataset.nav));
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      setTheme(isDark ? "light" : "dark");
+    });
+
+    openSidebarBtn.addEventListener("click", () => {
+      sidebar.classList.remove("-translate-x-full");
+    });
+
+    closeSidebarBtn.addEventListener("click", () => {
+      sidebar.classList.add("-translate-x-full");
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalSecondaryBtn.addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDropdown();
+        if (!modal.classList.contains("hidden")) closeModal();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768) {
+        sidebar.classList.remove("-translate-x-full");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+      }
+      closeDropdown();
+    });
+
+    renderUsers();
+    renderAgents();
+    renderSkills();
+    renderContracts();
+    renderLogs();
+    initTheme();
+    setSection("dashboard");
+  </script>
+</body>
+</html>

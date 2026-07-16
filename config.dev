@@ -1,0 +1,37 @@
+# Configuración del Entorno de Desarrollo — AgentHub Admin Prototipo
+
+PORT=3000
+NODE_ENV=development
+
+# Frameworks de Estilo y UI (Vía CDN para el Prototipo Estático)
+TAILWIND_CDN=https://cdn.tailwindcss.com
+HEROICONS_CDN=https://unpkg.com/@heroicons/html@2.0.18/24/solid/index.js
+
+# Datos Mínimos Requeridos para el Mock-up Estático
+MIN_USERS=5
+MIN_AGENTS=4
+MIN_SKILLS=4
+MIN_CONTRACTS=4
+
+# Configuración de Tailwind CSS (Inyectada en el HTML del Prototipo)
+TAILWIND_CONFIG={
+  "darkMode": "class",
+  "theme": {
+    "extend": {
+      "colors": {
+        "brand": {
+          "50": "#eef2ff",
+          "100": "#e0e7ff",
+          "500": "#6366f1",
+          "600": "#4f46e5",
+          "700": "#4338ca",
+          "900": "#312e81"
+        }
+      }
+    }
+  }
+}
+
+# Instrucciones de Visualización:
+# 1. Ejecutar un servidor web local sencillo (ej. "Live Server" en VS Code) para evitar problemas de CORS de localStorage.
+# 2. Toda la lógica de interacción (modales, toggles y acordeones) debe residir en un tag <script> al final de index.html usando JavaScript Vanilla.
